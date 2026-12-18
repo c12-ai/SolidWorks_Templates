@@ -1,0 +1,9 @@
+# Preserve CAD binaries, registry encoding and Windows tool launchers byte-for-byte.
+* -text whitespace=cr-at-eol
+*.sldreg binary
+*.md text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.cs text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

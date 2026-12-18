@@ -1,0 +1,11 @@
+/.agents/
+/.migration/
+/dist/
+Thumbs.db
+Desktop.ini
+~$*
+*.bak
+*.[sS][lL][dD][rR][eE][gG]
+!/备份设置/C12设置配方_不要手动导入.sldreg
+*.xlsx
+!/BOM/采购计划表.xlsx

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CPTemplate>
+  <AppVersion>33</AppVersion>
+  <CPSheet>
+    <GroupBox Label="零件属性" PropName="组框2" DefaultState="Expanded">
+      <Control Label="零件类型" PropName="零件类型" ApplyTo="Global" Type="RadioButton" ReadOnly="False">
+        <Data>
+          <Item Label="加工件" PropValue="加工件">
+            <ChildControl PropName="图号" Visibility="IsChecked=true" />
+            <ChildControl PropName="材质" Visibility="IsChecked=true" />
+            <ChildControl PropName="版本" Visibility="IsChecked=true" />
+            <ChildControl PropName="作者" Visibility="IsChecked=true" />
+            <ChildControl PropName="设计日期" Visibility="IsChecked=true" />
+            <ChildControl PropName="数量" Visibility="IsChecked=true" />
+            <ChildControl PropName="备注" Visibility="IsChecked=true" />
+            <ChildControl PropName="零件名" Visibility="IsChecked=true" />
+          </Item>
+          <Item Label="外购件" PropValue="外购件">
+            <ChildControl PropName="规格/型号" Visibility="IsChecked=true" />
+            <ChildControl PropName="数量" Visibility="IsChecked=true" />
+            <ChildControl PropName="零件名" Visibility="IsChecked=true" />
+            <ChildControl PropName="备注" Visibility="IsChecked=true" />
+          </Item>
+        </Data>
+      </Control>
+      <Control Label="零件名" PropName="零件名" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="SW-File Name" Mode="SWProperty" />
+      <Control Label="图号" PropName="图号" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="规格/型号" PropName="规格/型号" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="材质" PropName="材质" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="SW-Material" Mode="SWProperty" />
+      <Control Label="版本" PropName="版本" ApplyTo="Global" Type="ComboBox" ReadOnly="False" UserDefineable="True">
+        <Data Path="" SourceType="List">
+          <Item>A</Item>
+          <Item>B</Item>
+          <Item>C</Item>
+          <Item>D</Item>
+        </Data>
+      </Control>
+      <Control Label="设计" PropName="作者" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="SW-Author" Mode="SWProperty" />
+      <Control Label="日期" PropName="设计日期" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Date" />
+      <Control Label="数量" PropName="数量" ApplyTo="Global" Type="NumericCtrl" ReadOnly="False" DefaultValue="1" />
+      <Control Label="备注" PropName="备注" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="SW-Comments" Mode="SWProperty" />
+    </GroupBox>
+    <GroupBox Label="采购与 BOM" PropName="采购与BOM" DefaultState="Expanded">
+      <Control Label="供应商" PropName="供应商" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="品牌" PropName="品牌" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="单位" PropName="单位" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="重量（数值）" PropName="重量" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="存货类型" PropName="存货类型" ApplyTo="Global" Type="ComboBox" ReadOnly="False" UserDefineable="True">
+        <Data Path="" SourceType="List">
+          <Item>1.原材料</Item>
+          <Item>2.配置组件</Item>
+          <Item>3.产成品</Item>
+          <Item>4.半成品</Item>
+          <Item>5.低值易耗品</Item>
+          <Item>6.紧固件</Item>
+          <Item>7.辅料耗材</Item>
+          <Item>8.工程物料</Item>
+          <Item>9.研发物料</Item>
+        </Data>
+      </Control>
+      <Control Label="物料大类" PropName="物料大类" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="物料小类" PropName="物料小类" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="采购链接" PropName="采购链接" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="所属单元" PropName="所属单元" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+    </GroupBox>
+  </CPSheet>
+</CPTemplate>

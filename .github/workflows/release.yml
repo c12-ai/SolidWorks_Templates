@@ -1,0 +1,37 @@
+name: Publish templates
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the installation archive
+        run: python3 .github/package.py "$VERSION"
+      - name: Publish the ZIP and SHA-256 checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$VERSION" "C12_SolidWorksTemplate-$VERSION.zip" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "C12 SolidWorks 模板库 $VERSION" \
+            --notes "下载 C12_SolidWorksTemplate-$VERSION.zip 并完整解压，按 [使用教程]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$VERSION/README.md) 安装。工程图 BOM 和采购计划表位于 BOM 目录，采购导出入口位于工具目录。请保留本机备份，只导入工具生成的恢复文件。"
