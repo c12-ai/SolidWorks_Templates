@@ -34,4 +34,4 @@ jobs:
           gh release create "$VERSION" "C12_SolidWorksTemplate-$VERSION.zip" SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
             --title "C12 SolidWorks 模板库 $VERSION" \
-            --notes "下载 C12_SolidWorksTemplate-$VERSION.zip 并完整解压，按 [使用教程]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$VERSION/README.md) 安装。工程图 BOM 和采购计划表位于 BOM 目录，采购导出入口位于工具目录。请保留本机备份，只导入工具生成的恢复文件。"
+            --notes "下载 C12_SolidWorksTemplate-$VERSION.zip 并完整解压。请保留本机备份，按 [使用教程]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$VERSION/README.md) 第 4 节重新生成并恢复设置，包含工具栏布局和 CommandManager。激活已保存的装配体，点击一键导出右侧的「导出采购 BOM」即可生成 Excel 采购表。自定义属性已合并资产导出器字段，保留原有编辑权限及采购字段。"

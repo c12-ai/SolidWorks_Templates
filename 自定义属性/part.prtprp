@@ -3,6 +3,17 @@
   <AppVersion>33</AppVersion>
   <CPSheet>
     <GroupBox Label="零件属性" PropName="组框2" DefaultState="Expanded">
+      <Control Label="是否为资产（is_asset）" PropName="is_asset" ApplyTo="Global" Type="RadioButton" ReadOnly="False">
+        <Data>
+          <Item Label="否" PropValue="0" />
+          <Item Label="是" PropValue="1">
+            <ChildControl PropName="组框25" Visibility="IsChecked=true" />
+            <ChildControl PropName="资产接口组" Visibility="IsChecked=true" />
+            <ChildControl PropName="资产二维码组" Visibility="IsChecked=true" />
+            <ChildControl PropName="资产设计组" Visibility="IsChecked=true" />
+          </Item>
+        </Data>
+      </Control>
       <Control Label="零件类型" PropName="零件类型" ApplyTo="Global" Type="RadioButton" ReadOnly="False">
         <Data>
           <Item Label="加工件" PropValue="加工件">
@@ -62,6 +73,70 @@
       <Control Label="物料小类" PropName="物料小类" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
       <Control Label="采购链接" PropName="采购链接" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
       <Control Label="所属单元" PropName="所属单元" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+    </GroupBox>
+    <GroupBox Label="资产角色" PropName="组框25" DefaultState="Expanded">
+      <Control Label="class" PropName="class" ApplyTo="Global" Type="RadioButton" ReadOnly="False">
+        <Data>
+          <Item Label="movable" PropValue="movable" />
+          <Item Label="robot" PropValue="robot">
+            <ChildControl PropName="asset_version" Visibility="IsChecked=true" />
+          </Item>
+          <Item Label="station" PropValue="station" />
+          <Item Label="structure" PropValue="structure" />
+        </Data>
+      </Control>
+      <Control Label="Robot 外部引用版本（asset_version）" PropName="asset_version" ApplyTo="Global" Type="NumericCtrl" ReadOnly="False" DefaultValue="1" />
+      <Control Label="is_tool" PropName="is_tool" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0" />
+      <Control Label="is_fixture" PropName="is_fixture" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0" />
+      <Control Label="is_quick_changer" PropName="is_quick_changer" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0">
+        <ChildControl PropName="quick_changer_side" Visibility="IsChecked=true" />
+      </Control>
+      <Control Label="quick_changer_side" PropName="quick_changer_side" ApplyTo="Global" Type="ComboBox" ReadOnly="False" UserDefineable="False">
+        <Data Path="" SourceType="List">
+          <Item>robot_side</Item>
+          <Item>tool_side</Item>
+        </Data>
+      </Control>
+      <Control Label="is_quick_changer_rack" PropName="is_quick_changer_rack" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0" />
+      <Control Label="can_hold_contents" PropName="can_hold_contents" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0" />
+      <Control Label="is_adjustable" PropName="is_adjustable" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0" />
+    </GroupBox>
+    <GroupBox Label="接口与槽位" PropName="资产接口组" DefaultState="Expanded">
+      <Control Label="向上连接接口（插件维护）" PropName="connection_interface" ApplyTo="Global" Type="TextBox" ReadOnly="True" DefaultValue="" Mode="Text" />
+      <Control Label="可接收接口（插件维护）" PropName="accepts_interfaces" ApplyTo="Global" Type="TextBox" ReadOnly="True" DefaultValue="" Mode="Text" />
+      <Control Label="槽位总数（插件维护）" PropName="slots_num" ApplyTo="Global" Type="TextBox" ReadOnly="True" DefaultValue="" Mode="Text" />
+      <Control Label="槽位类型（slot_type）" PropName="slot_type" ApplyTo="Global" Type="ComboBox" ReadOnly="False" UserDefineable="False">
+        <Data Path="" SourceType="List">
+          <Item>不适用（无槽）</Item>
+          <Item>place</Item>
+          <Item>mount</Item>
+          <Item>clamp</Item>
+          <Item>thread</Item>
+          <Item>press_fit</Item>
+          <Item>snap_fit</Item>
+        </Data>
+      </Control>
+      <Control Label="接合方式（engagement）" PropName="engagement" ApplyTo="Global" Type="ComboBox" ReadOnly="False" UserDefineable="False">
+        <Data Path="" SourceType="List">
+          <Item>loose</Item>
+          <Item>tight</Item>
+        </Data>
+      </Control>
+    </GroupBox>
+    <GroupBox Label="二维码" PropName="资产二维码组" DefaultState="Expanded">
+      <Control Label="has_QRcode" PropName="has_QRcode" ApplyTo="Global" Type="CheckBox" ReadOnly="False" DefaultValue="0" PropValueChecked="1" PropValueUnchecked="0">
+        <ChildControl PropName="QR_size" Visibility="IsChecked=true" />
+        <ChildControl PropName="QR_spacing" Visibility="IsChecked=true" />
+        <ChildControl PropName="QR_num" Visibility="IsChecked=true" />
+      </Control>
+      <Control Label="QR_num" PropName="QR_num" ApplyTo="Global" Type="NumericCtrl" ReadOnly="False" DefaultValue="0" />
+      <Control Label="QR_size" PropName="QR_size" ApplyTo="Global" Type="TextBox" ReadOnly="True" DefaultValue="" Mode="Text" />
+      <Control Label="QR_spacing" PropName="QR_spacing" ApplyTo="Global" Type="NumericCtrl" ReadOnly="False" DefaultValue="0" />
+    </GroupBox>
+    <GroupBox Label="设计说明" PropName="资产设计组" DefaultState="Expanded">
+      <Control Label="设计目的" PropName="设计目的" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="设计原理" PropName="设计原理" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
+      <Control Label="升版说明" PropName="升版说明" ApplyTo="Global" Type="TextBox" ReadOnly="False" DefaultValue="" Mode="Text" />
     </GroupBox>
   </CPSheet>
 </CPTemplate>

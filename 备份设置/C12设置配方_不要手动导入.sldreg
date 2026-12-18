@@ -8265,7 +8265,7 @@ REGEDIT4
 "Enable Triad Consistency"=dword:00000001
 
 [HKEY_CURRENT_USER\Software\SolidWorks\SOLIDWORKS 2025\User Defined Macros]
-"Macro Count"=dword:00000002
+"Macro Count"=dword:00000003
 
 [HKEY_CURRENT_USER\Software\SolidWorks\SOLIDWORKS 2025\User Defined Macros\01 - Macro Folder]
 "Command Offset"=dword:00000001
@@ -8289,6 +8289,20 @@ REGEDIT4
 "Prompt Msg"="D:\\Desktop\\templates-sw\\宏插件\\一键导出.swp"
 "Source Path"="D:\\Desktop\\templates-sw\\宏插件\\一键导出.swp"
 "Bitmap Path"="D:\\Desktop\\templates-sw\\宏插件\\ExportPackage.bmp"
+"Mouse Gesture Part"=dword:00000000
+"Mouse Gesture Assembly"=dword:00000000
+"Mouse Gesture Drawing"=dword:00000000
+"Mouse Gesture Sketch"=dword:00000000
+"Accelerator"=""
+
+[HKEY_CURRENT_USER\Software\SolidWorks\SOLIDWORKS 2025\User Defined Macros\03 - Macro Folder]
+"Command Offset"=dword:00000002
+"Project"="PurchaseBOM"
+"MacroMethod"="main"
+"ToolTip"="导出采购 BOM"
+"Prompt Msg"="D:\\Desktop\\templates-sw\\宏插件\\导出采购BOM.swp"
+"Source Path"="D:\\Desktop\\templates-sw\\宏插件\\导出采购BOM.swp"
+"Bitmap Path"="D:\\Desktop\\templates-sw\\宏插件\\PurchaseBOM.bmp"
 "Mouse Gesture Part"=dword:00000000
 "Mouse Gesture Assembly"=dword:00000000
 "Mouse Gesture Drawing"=dword:00000000
@@ -10333,7 +10347,8 @@ REGEDIT4
 "Btn8"="1,32805"
 "Btn9"="1,33040"
 "Btn10"="1,33639"
-"Btn11"="1,54325"
+"Btn11"="1,33641"
+"Btn12"="1,54325"
 
 [HKEY_CURRENT_USER\Software\SolidWorks\SOLIDWORKS 2025\User Interface\Custom API Toolbars]
 "ToolBar Count"=dword:ffffffff
